@@ -20,7 +20,7 @@ Run these in the project folder:
 ```
 py -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python smartsathi_final.py
+.venv\Scripts\python smartsathi_week1.py
 ```
 
 For AI answers, copy `.env.example` to `.env` and add your API key.
