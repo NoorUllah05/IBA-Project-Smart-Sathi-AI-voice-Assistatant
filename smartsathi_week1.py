@@ -345,6 +345,10 @@ def main():
                 answer = f"Thank you, {brain.name}."
             elif command == "history":
                 answer = "\n" + "\n".join(history) if history else "No history yet."
+            elif command == "record":
+                import record_audio
+                record_audio.main()
+                answer = "Recording finished."
             elif command == "lock computer":
                 if input("Are you sure? (yes/no): ").strip().lower() == "yes":
                     answer = lock_computer()
