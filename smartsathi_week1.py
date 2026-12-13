@@ -345,6 +345,14 @@ def main():
                 answer = f"Thank you, {brain.name}."
             elif command == "history":
                 answer = "\n" + "\n".join(history) if history else "No history yet."
+            elif command == "talk":
+                import talk
+                talk.main()
+                answer = "Back to typing mode."
+            elif command == "transcribe":
+                import speech_to_text
+                speech_to_text.main()
+                answer = "Transcription finished."
             elif command == "record":
                 import record_audio
                 record_audio.main()
