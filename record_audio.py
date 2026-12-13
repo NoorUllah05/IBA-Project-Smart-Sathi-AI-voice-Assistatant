@@ -36,6 +36,8 @@ def main():
     filename = datetime.now().strftime("recording_%H%M%S.wav")
     save_wav(filename, data)
     print("Saved:", filename)
+    import winsound
+    winsound.PlaySound(filename, winsound.SND_FILENAME)
 
 
 if __name__ == "__main__":
