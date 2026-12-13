@@ -306,6 +306,7 @@ def main():
     brain = Brain()
     language, voice_mode = "english", False
     question_count = 0
+    history = []
     assistant_running = True
     print("=" * 45)
     print(f"  {get_greeting()}! WELCOME TO {ASSISTANT_NAME.upper()}")
@@ -342,6 +343,8 @@ def main():
             elif command == "my profile":
                 brain.name = student_profile()
                 answer = f"Thank you, {brain.name}."
+            elif command == "history":
+                answer = "\n" + "\n".join(history) if history else "No history yet."
             elif command == "lock computer":
                 if input("Are you sure? (yes/no): ").strip().lower() == "yes":
                     answer = lock_computer()
@@ -350,6 +353,7 @@ def main():
             else:
                 answer = brain.reply(text)
 
+            history.append(text)
             question_count += 1
             print(f"{ASSISTANT_NAME}: {answer}")
             if voice_mode:
