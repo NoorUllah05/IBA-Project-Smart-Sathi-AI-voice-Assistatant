@@ -1,0 +1,27 @@
+"""SmartSathi AI - Day 5: APIs, HTTP requests and JSON"""
+import json
+from urllib.request import urlopen
+
+URL = "https://api.github.com/repos/python/cpython"
+
+
+def main():
+    try:
+        with urlopen(URL, timeout=10) as response:   # HTTP GET request
+            print("Status code:", response.status)   # 200 means success
+            data = json.load(response)               # JSON -> Python dictionary
+    except OSError as error:
+        print("Request failed:", error)
+        return
+
+    print("Project:", data["full_name"])
+    print("Language:", data["language"])
+    print("Stars:", data["stargazers_count"])
+
+    # Python dictionary -> JSON text
+    info = {"assistant": "SmartSathi AI", "languages": ["English", "Urdu"]}
+    print(json.dumps(info, indent=2))
+
+
+if __name__ == "__main__":
+    main()
